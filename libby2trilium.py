@@ -86,15 +86,17 @@ if __name__ == "__main__":
     for key, val in attributemap.items(): 
         attr = ea.create_attribute(note["note"]["noteId"], type="label", name=key, value=val, isInheritable=False)
 
-    highlights = data["highlights"]
     chapter = ""
     highlightnotes = ""
-    for entry in reversed(highlights):
-        if chapter != entry["chapter"]:
-            chapter = entry["chapter"]
-            highlightnotes+=(f"<h2>{chapter}</h2>")
-        highlightnotes+=f"<blockquote><p>{entry['quote']}</p></blockquote>"
+    if "highlights" in data:
+        highlights = data["highlights"]
 
-        if "note" in entry.keys():
-            highlightnotes+= f"<p>{entry['note']}</p>"
+        for entry in reversed(highlights):
+            if "chapter" in entry.keys() and chapter != entry["chapter"]:
+                chapter = entry["chapter"]
+                highlightnotes+=(f"<h2>{chapter}</h2>")
+            if "quote" in entry.keys():
+                highlightnotes+=f"<blockquote><p>{entry['quote']}</p></blockquote>"
+            if "note" in entry.keys():
+                highlightnotes+= f"<p>{entry['note']}</p>"
     ea.create_note (note["note"]["noteId"], "highlights" , "text", None, highlightnotes)
